@@ -2,7 +2,16 @@ const passwordInput = document.getElementById('passwordInput');
 const toggleBtn = document.getElementById('togglePassword');
 const eyeOpen = document.getElementById('eyeOpen');
 const eyeClosed = document.getElementById('eyeClosed');
-import { jwtDecode } from "https://cdn.jsdelivr.net/npm/jwt-decode@4.0.0/+esm";
+import { jwtDecode } from "https://cdn.jsdelivr.net/npm/jwt-decode@4.0.0/+esm"; // to require this module -> require("jwt-decode") => Aap kr sakte ho but voh sab Node.js ke func. hain => You can make the browser use that function .... by : 
+
+// In index.js :
+// app.use("/jwt-decode", express.static(path.join(__dirname, "node_modules/jwt-decode/build/esm")));
+
+// In index.ejs :
+// <script type="module" src="/script.js"></script>
+
+// In script.js :
+// import { jwtDecode } from "/jwt-decode/index.js";
 toggleBtn.addEventListener('click', () => {
     const isPassword = passwordInput.type === 'password';
     passwordInput.type = isPassword ? 'text' : 'password';
@@ -29,10 +38,11 @@ window.addEventListener("load", () => {
 });
 function handleCredentialResponse(res) { 
 if (res.credential) {
-        const user = jwtDecode(res.credential);
         console.log(res.credential); // will print the credentials in browser's console .... jwt-encoded string
+        // now decoding the jwt-encoded string
+        const user = jwtDecode(res.credential);
         console.log(user);
-
+        console.log(Object.keys(user));
         console.log(user.sub);
         //email
         console.log(user.email);
@@ -42,8 +52,6 @@ if (res.credential) {
         console.log(user.given_name);
         console.log(user.family_name);
         console.log(user.picture);
-        // now decoding the jwt-encoded string
-
         console.log("Google credential received");
     }
 }
