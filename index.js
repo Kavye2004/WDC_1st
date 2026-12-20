@@ -18,7 +18,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (req, res) => {
-    console.log(" working");
+    console.log("working");
     res.render("index.ejs");
 });
 
