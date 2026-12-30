@@ -4,8 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Google credentials</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <p><%= idToken %></p>
+    <script>
+        setTimeout(() => {
+            <h1>Welcome to the next page!</h1>
+        }, 2000);
+    </script>
+    <section class="card" style="max-width: 320px">
+    <img src="<%= picture %>" class="card-img-top" alt="https://www.google.com/imgres?q=default%20picture%20for%20an%20gmail%20account%20of%20a%20person&imgurl=https%3A%2F%2Fstatic.vecteezy.com%2Fsystem%2Fresources%2Fthumbnails%2F055%2F459%2F365%2Fsmall%2Fa-person-icon-on-a-white-background-free-vector.jpg&imgrefurl=https%3A%2F%2Fwww.vecteezy.com%2Ffree-vector%2Fdefault-user&docid=IXUOFmCbuSP32M&tbnid=p6J1iOPR6_3bBM&vet=12ahUKEwj-wpjrv_uYAxWczTgGHV0iKjgQnPAOegQIJhAA..i&w=350&h=350&hcb=2&ved=2ahUKEwj-wpjrv_uYAxWczTgGHV0iKjgQnPAOegQIJhAA">
+    <div class="card-body">
+        <h4 class="card-title"><%= name %></h4>
+        <p class="card-text">@<%= email %></p>
+        <a href="#" class="btn-solid theme-primary">Go to somewhere</a>
+    </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -1,9 +1,10 @@
-const express = require("express")
-const path = require("path")
-const mongoose = require("mongoose")
-const app = express()
+const express = require("express");
+const path = require("path");
+const mongoose = require("mongoose");
+const app = express();
 const {OAuth2Client} = require('google-auth-library');
 const client = new OAuth2Client();
+const User = require("./models/user.js");
 
 const client_id = process.env.GOOGLE_CLIENT_ID;
 if (!client_id) {
@@ -32,38 +33,51 @@ app.get("/", (req, res) => {
 app.get("/login",(req,res)=>{
     res.render("index.ejs");
 })
-app.post("/api/auth/google",async (req,res)=>{
+app.post("/google",async (req,res)=>{
     // console.log(req.body);
     let { Token } = req.body;
     // console.log(Token);
     // console.log(client_id);
-    res.json({// sending back the data to frontend
-        received: true,
-        message: "Google credentials received.",
-        // redirect, status bhej sakte hain .... 
-        redirect:'/',
-        status: "success"
-    });
-
-    async function verify(token, client_id){
-        const ticket = await client.verifyIdToken({
-        idToken: token,
+    // res.json({// sending back the data to frontend
+    //     received: true,
+    //     message: "Google credentials received.",
+    //     // redirect, status bhej sakte hain .... 
+    //     redirect:'/google',
+    //     status: "success"
+    // });
+    const ticket = await client.verifyIdToken({
+        idToken: Token,
         audience: client_id,  // Specify the WEB_CLIENT_ID of the app that accesses the backend
-        // Or, if multiple clients access the backend:
-        //[WEB_CLIENT_ID_1, WEB_CLIENT_ID_2, WEB_CLIENT_ID_3]
-        });
-        const payload = ticket.getPayload();
-        // This ID is unique to each Google Account, making it suitable for use as a primary key
-        // during account lookup. Email is not a good choice because it can be changed by the user.
-        const userid = payload['sub'];
-        // If the request specified a Google Workspace domain:
-        // const domain = payload['hd'];
-        console.log(ticket, payload, userid);
-    }
-    verify(Token)
-    .catch((e)=>{console.log(e);});
+    // Or, if multiple clients access the backend:
+    //[WEB_CLIENT_ID_1, WEB_CLIENT_ID_2, WEB_CLIENT_ID_3]
+    });
+    const payload = ticket.getPayload();
+    // This ID is unique to each Google Account, making it suitable for use as a primary key
+    // during account lookup. Email is not a good choice because it can be changed by the user.
+    // const userid = payload['sub'];
+    // If the request specified a Google Workspace domain:
+    // const domain = payload['hd'];
+    // console.log(ticket, payload, userid);
+    const user = User({
+        name: payload.name,
+        email: payload.email,
+        picture: payload.picture,
+    });
+    await user.save();
+    return res.status(200).json({
+        success: true,
+        message: 'Login successful',
+        redirect: `/google?name=${encodeURIComponent(payload.name)}&email=${encodeURIComponent(payload.email)}&pic=${encodeURIComponent(payload.picture)}`
+    });
+    
     // res.redirect("/");
-    // res.render("google.ejs",{ TOKEN: Token});
+    // res.render("google.ejs")
+    /* 
+    You cannot send two responses for one HTTP request => res.render mein hi sab bhejdo 
+    */
+});
+app.get("/google",(req,res)=>{
+    res.render("google.ejs",{ name: req.query.name, email: req.query.email, picture: req.query.pic});
 });
 app.listen(8080, () => {
     console.log("Server is listening on port 8080");

@@ -18,6 +18,13 @@ a:hover {
     padding: 5px 5px 5px 10px;
     width: 200px;
 }
+#confirmPasswordInput{
+    border-radius: 5px;
+    border-color: #e0e0e0;
+    background-color: #e0e0e0;
+    padding: 5px 5px 5px 10px;
+    width: 200px;
+}
 #user{
     border-radius: 5px;
     border-color: #e0e0e0;
