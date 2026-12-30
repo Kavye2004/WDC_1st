@@ -36,22 +36,57 @@ window.addEventListener("load", () => {
         }
     );
 });
+//function googleSub(){
+    // fetch('/api/auth/google', {
+    //         method: 'POST',                                      // 1. Request ka type (data bhejna hai)
+    //         headers: { 'Content-Type': 'application/json' },     // 2. Bata rahe hain ki data JSON format mein hai
+    //         credentials: 'include',                              // 3. Cookies allow karne ke liye (session ke liye)
+    //         body: JSON.stringify({ idToken: res.credential }) // 4. Asli data jo backend ko bhejna hai
+    //     })
+    //     .then((resp) => resp.json())                             // 5. Server ke response ko JSON mein convert karna
+    //     .then((data) => {
+    //     console.log('Login success:', data);                 // 6. Backend se jo reply aaya usse use karna
+    //     })
+    //     .catch((error) => {
+    //     console.error('Error:', error);                      // 7. Agar network fail ho jaye toh error pakadna
+    // });
+//}
 function handleCredentialResponse(res) { 
 if (res.credential) {
-        console.log(res.credential); // will print the credentials in browser's console .... jwt-encoded string
-        // now decoding the jwt-encoded string
-        const user = jwtDecode(res.credential);
-        console.log(user);
-        console.log(Object.keys(user));
-        console.log(user.sub);
-        //email
-        console.log(user.email);
-        console.log(user.email_verified);
-        //profile
-        console.log(user.name);
-        console.log(user.given_name);
-        console.log(user.family_name);
-        console.log(user.picture);
-        console.log("Google credential received");
+        console.log(res);
+        // console.log(res.credential); // will print the credentials in browser's console .... jwt-encoded string
+        // // now decoding the jwt-encoded string
+        // const user = jwtDecode(res.credential);
+        // console.log(user);
+        // console.log(Object.keys(user));
+        // console.log(user.sub);
+        // //email
+        // console.log(user.email);
+        // console.log(user.email_verified);
+        // //profile
+        // console.log(user.name);
+        // console.log(user.given_name);
+        // console.log(user.family_name);
+        // console.log(user.picture);
+        // console.log("Google credential received");
+        fetch('/api/auth/google', {
+            method: 'POST',                                      // 1. Request ka type (data bhejna hai)
+            headers: { 'Content-Type': 'application/json' },     // 2. Bata rahe hain ki data JSON format mein hai
+            credentials: 'include',                              // 3. Cookies allow karne ke liye (session ke liye)
+            body: JSON.stringify({ 
+                "Token": res.credential,
+            }) // 4. Asli data jo backend ko bhejna hai
+        })
+        .then((resp) => resp.json())                             // 5. Server ke response ko JSON mein convert karna
+        .then((data) => {
+            console.log('Login success:', data);                 // 6. Backend se jo reply aaya usse use karna
+            // if(data.status === "success"){
+            //     window.location = data.redirect;
+            // }
+        })
+        .catch((error) => {
+        console.error('Error:', error);                      // 7. Agar network fail ho jaye toh error pakadna
+    });
     }
+    
 }
